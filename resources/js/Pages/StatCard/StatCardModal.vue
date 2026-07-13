@@ -22,6 +22,7 @@ const form = useForm({
     mood: 2,
     workout: false,
     cardio: false,
+    alcohol: false,
     notes: "",
 });
 
@@ -55,6 +56,7 @@ watch(
                 form.mood = props.stat.mood;
                 form.workout = props.stat.workout;
                 form.cardio = props.stat.cardio;
+                form.alcohol = props.stat.alcohol;
                 form.notes = props.stat.notes || "";
 
                 // Calculate display metrics from database tracking integer
@@ -448,9 +450,9 @@ function handleWeightInput(event: Event): void {
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-6 px-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 px-1">
                     <div
-                        class="flex items-center justify-between flex-1 bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 transition-colors duration-200"
+                        class="flex items-center justify-between bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 transition-colors duration-200"
                     >
                         <span class="text-sm font-medium text-base-content/80"
                             >Workout</span
@@ -475,7 +477,7 @@ function handleWeightInput(event: Event): void {
                     </div>
 
                     <div
-                        class="flex items-center justify-between flex-1 bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 transition-colors duration-200"
+                        class="flex items-center justify-between bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 transition-colors duration-200"
                     >
                         <span class="text-sm font-medium text-base-content/80"
                             >Cardio</span
@@ -492,6 +494,31 @@ function handleWeightInput(event: Event): void {
                                 :class="[
                                     'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out',
                                     form.cardio
+                                        ? 'translate-x-5'
+                                        : 'translate-x-0',
+                                ]"
+                            />
+                        </button>
+                    </div>
+
+                    <div
+                        class="flex items-center justify-between bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 transition-colors duration-200"
+                    >
+                        <span class="text-sm font-medium text-base-content/80"
+                            >Alcohol</span
+                        >
+                        <button
+                            type="button"
+                            @click="form.alcohol = !form.alcohol"
+                            :class="[
+                                'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none',
+                                form.alcohol ? 'bg-success' : 'bg-base-300',
+                            ]"
+                        >
+                            <span
+                                :class="[
+                                    'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out',
+                                    form.alcohol
                                         ? 'translate-x-5'
                                         : 'translate-x-0',
                                 ]"

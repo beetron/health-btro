@@ -42,7 +42,7 @@ class DailyStatController extends Controller
 
         // Fetch user data filtered by the target month selection, ordered newest to oldest
         $dailyStats = $user->dailyStats()
-            ->select(['id', 'user_id', 'log_date', 'body_weight', 'body_fat', 'sleep_duration', 'mood', 'workout', 'cardio', 'notes'])
+            ->select(['id', 'user_id', 'log_date', 'body_weight', 'body_fat', 'sleep_duration', 'mood', 'workout', 'cardio', 'alcohol', 'notes'])
             ->whereYear('log_date', $parsedDate->year)
             ->whereMonth('log_date', $parsedDate->month)
             ->orderBy('log_date', 'desc')

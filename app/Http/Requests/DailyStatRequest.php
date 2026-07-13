@@ -42,6 +42,7 @@ class DailyStatRequest extends FormRequest
             'mood' => ['required', 'integer', 'between:1,4'],
             'workout' => ['required', 'boolean'],
             'cardio' => ['required', 'boolean'],
+            'alcohol' => ['required', 'boolean'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ];
     }

@@ -122,7 +122,7 @@ const clockFormats = [
 
                 <select
                     id="timezone"
-                    class="select select-bordered mt-1 block w-full bg-base-100 text-base-content focus:border-primary focus:ring-primary"
+                    class="select select-bordered mt-1 w-full bg-base-100 text-base-content focus:border-primary focus:ring-primary"
                     v-model="form.timezone"
                     required
                 >
@@ -143,7 +143,7 @@ const clockFormats = [
 
                 <select
                     id="clock_format"
-                    class="select select-bordered mt-1 block w-full bg-base-100 text-base-content focus:border-primary focus:ring-primary"
+                    class="select select-bordered mt-1 w-full bg-base-100 text-base-content focus:border-primary focus:ring-primary"
                     v-model="form.clock_format"
                     required
                 >

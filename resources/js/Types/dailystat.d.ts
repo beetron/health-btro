@@ -10,6 +10,7 @@ export interface DailyStat {
     mood: number;
     workout: boolean;
     cardio: boolean;
+    alcohol: boolean;
     notes: string | null;
     created_at?: string;
     updated_at?: string;

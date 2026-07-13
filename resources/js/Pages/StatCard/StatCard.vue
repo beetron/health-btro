@@ -43,7 +43,7 @@ const avatarInitial = computed((): string => {
 
 <template>
     <div
-        class="flex flex-col gap-4 rounded-3xl bg-base-100 p-4 sm:p-5 text-base-content shadow-md border border-base-300 w-full max-w-sm mx-auto transition-all duration-200"
+        class="flex flex-col gap-2.5 rounded-3xl bg-base-100 p-3 sm:p-4 text-base-content shadow-md border border-base-300 w-full max-w-sm mx-auto transition-all duration-200"
     >
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -92,16 +92,16 @@ const avatarInitial = computed((): string => {
         </div>
 
         <div
-            class="relative overflow-hidden rounded-2xl bg-base-200 p-3 sm:p-4 border border-base-300 border-l-4 border-l-secondary transition-colors duration-200"
+            class="relative overflow-hidden rounded-2xl bg-base-200 p-2 border border-base-300 border-l-4 border-l-secondary transition-colors duration-200"
         >
             <span
                 class="text-xs font-bold uppercase tracking-wider text-secondary"
                 >Weight & Body Fat</span
             >
-            <div class="mt-2 flex items-baseline justify-between">
+            <div class="mt-0.5 flex items-baseline justify-between">
                 <div>
                     <span
-                        class="text-xl sm:text-3xl font-extrabold tracking-tight text-base-content"
+                        class="text-lg font-extrabold tracking-tight text-base-content"
                         >{{ stat.body_weight }}</span
                     >
                     <span class="ml-1 text-sm font-semibold text-secondary"
@@ -110,7 +110,7 @@ const avatarInitial = computed((): string => {
                 </div>
                 <div>
                     <span
-                        class="text-lg sm:text-2xl font-bold tracking-tight text-base-content"
+                        class="text-base font-bold tracking-tight text-base-content"
                         >{{ stat.body_fat }}</span
                     >
                     <span class="ml-0.5 text-sm font-semibold text-secondary"
@@ -121,30 +121,28 @@ const avatarInitial = computed((): string => {
         </div>
 
         <div
-            class="rounded-2xl bg-base-200 p-3 sm:p-4 border border-base-300 border-l-4 border-l-info transition-colors duration-200"
+            class="flex items-center justify-between rounded-2xl bg-base-200 p-2 border border-base-300 border-l-4 border-l-info transition-colors duration-200"
         >
             <span class="text-xs font-bold uppercase tracking-wider text-info"
                 >Sleep Duration</span
             >
-            <div class="mt-1">
-                <span
-                    class="text-xl sm:text-3xl font-extrabold tracking-tight text-info"
-                    >{{ formattedSleep }}</span
-                >
-            </div>
+            <span
+                class="text-lg font-extrabold tracking-tight text-info"
+                >{{ formattedSleep }}</span
+            >
         </div>
 
         <div
-            class="rounded-2xl bg-base-200 p-3 sm:p-4 border border-base-300 border-l-4 border-l-success transition-colors duration-200"
+            class="flex items-center justify-between gap-2 rounded-2xl bg-base-200 p-2 border border-base-300 border-l-4 border-l-success transition-colors duration-200"
         >
             <span
-                class="text-xs font-bold uppercase tracking-wider text-success"
+                class="text-xs font-bold uppercase tracking-wider text-success shrink-0"
                 >Mood</span
             >
-            <div class="mt-3 flex items-center justify-around">
+            <div class="flex items-center gap-1">
                 <div
                     :class="[
-                        'p-1.5 rounded-xl transition-all duration-200',
+                        'p-1 rounded-lg transition-all duration-200',
                         stat.mood === 1
                             ? 'bg-success/20 scale-110 text-success'
                             : 'text-base-content/20',
@@ -156,7 +154,7 @@ const avatarInitial = computed((): string => {
                         viewBox="0 0 24 24"
                         stroke-width="2"
                         stroke="currentColor"
-                        class="h-5 w-5 sm:h-7 sm:w-7"
+                        class="h-4 w-4"
                     >
                         <circle cx="12" cy="12" r="9" />
                         <path
@@ -168,7 +166,7 @@ const avatarInitial = computed((): string => {
                 </div>
                 <div
                     :class="[
-                        'p-1.5 rounded-xl transition-all duration-200',
+                        'p-1 rounded-lg transition-all duration-200',
                         stat.mood === 2
                             ? 'bg-success/20 scale-110 text-success'
                             : 'text-base-content/20',
@@ -180,7 +178,7 @@ const avatarInitial = computed((): string => {
                         viewBox="0 0 24 24"
                         stroke-width="2"
                         stroke="currentColor"
-                        class="h-5 w-5 sm:h-7 sm:w-7"
+                        class="h-4 w-4"
                     >
                         <circle cx="12" cy="12" r="9" />
                         <path
@@ -192,7 +190,7 @@ const avatarInitial = computed((): string => {
                 </div>
                 <div
                     :class="[
-                        'p-1.5 rounded-xl transition-all duration-200',
+                        'p-1 rounded-lg transition-all duration-200',
                         stat.mood === 3
                             ? 'bg-success/20 scale-110 text-success'
                             : 'text-base-content/20',
@@ -204,7 +202,7 @@ const avatarInitial = computed((): string => {
                         viewBox="0 0 24 24"
                         stroke-width="2"
                         stroke="currentColor"
-                        class="h-5 w-5 sm:h-7 sm:w-7"
+                        class="h-4 w-4"
                     >
                         <circle cx="12" cy="12" r="9" />
                         <path
@@ -216,7 +214,7 @@ const avatarInitial = computed((): string => {
                 </div>
                 <div
                     :class="[
-                        'p-1.5 rounded-xl transition-all duration-200',
+                        'p-1 rounded-lg transition-all duration-200',
                         stat.mood === 4
                             ? 'bg-success/20 scale-110 text-success'
                             : 'text-base-content/20',
@@ -228,7 +226,7 @@ const avatarInitial = computed((): string => {
                         viewBox="0 0 24 24"
                         stroke-width="2"
                         stroke="currentColor"
-                        class="h-5 w-5 sm:h-7 sm:w-7"
+                        class="h-4 w-4"
                     >
                         <circle cx="12" cy="12" r="9" />
                         <path
@@ -272,10 +270,22 @@ const avatarInitial = computed((): string => {
                     {{ stat.cardio ? "Yes" : "No" }}
                 </span>
             </div>
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-base-content/60 font-medium">Alcohol</span>
+                <span
+                    :class="
+                        stat.alcohol
+                            ? 'text-success font-semibold'
+                            : 'text-base-content/40 font-medium'
+                    "
+                >
+                    {{ stat.alcohol ? "Yes" : "No" }}
+                </span>
+            </div>
         </div>
 
         <div
-            class="mt-1 flex flex-col gap-1.5 rounded-2xl bg-base-200 p-3.5 border border-base-300 transition-colors duration-200"
+            class="mt-0.5 flex flex-col gap-1 rounded-2xl bg-base-200 p-2.5 border border-base-300 transition-colors duration-200"
         >
             <div
                 class="text-xs font-bold uppercase tracking-wider text-base-content/40"
@@ -283,13 +293,13 @@ const avatarInitial = computed((): string => {
                 <span>Notes</span>
             </div>
             <p
-                class="text-sm text-base-content/80 leading-relaxed line-clamp-3 whitespace-pre-line"
+                class="text-sm text-base-content/80 leading-relaxed line-clamp-2 whitespace-pre-line"
             >
                 {{ stat.notes || "" }}
             </p>
         </div>
 
-        <div class="flex justify-end mt-1 px-1">
+        <div class="flex justify-end px-1">
             <button
                 @click="emit('delete', stat.id)"
                 class="flex items-center gap-1 text-xs font-semibold text-error/80 hover:text-error transition-colors bg-error/5 hover:bg-error/10 px-2.5 py-1.5 rounded-xl border border-error/10"

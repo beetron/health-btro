@@ -35,6 +35,7 @@ const visibilitySettings = ref({
     mood: true,
     workout: false,
     cardio: false,
+    alcohol: false,
 });
 
 const windowWidth = ref(window.innerWidth);
@@ -138,6 +139,15 @@ function generateDatasets() {
             type: "bar" as const,
             hidden: !visibilitySettings.value.cardio,
         },
+        {
+            label: "Alcohol Consumed",
+            data: sortedDailyStats.value.map((s) => (s.alcohol ? 1 : 0)),
+            borderColor: "rgb(239, 68, 68)",
+            backgroundColor: "rgba(239, 68, 68, 0.2)",
+            yAxisID: "yBinary",
+            type: "bar" as const,
+            hidden: !visibilitySettings.value.alcohol,
+        },
     ];
 }
 
@@ -220,6 +230,7 @@ function syncVisibility(): void {
     chartInstance.data.datasets[3].hidden = !visibilitySettings.value.mood;
     chartInstance.data.datasets[4].hidden = !visibilitySettings.value.workout;
     chartInstance.data.datasets[5].hidden = !visibilitySettings.value.cardio;
+    chartInstance.data.datasets[6].hidden = !visibilitySettings.value.alcohol;
     chartInstance.update();
 }
 
@@ -402,6 +413,19 @@ onUnmounted(() => {
                                 />
                                 <span class="text-sm font-medium text-base-content"
                                     >Cardio Logs</span
+                                >
+                            </label>
+
+                            <label
+                                class="flex items-center gap-3 cursor-pointer p-2 rounded-xl hover:bg-base-200 transition-colors"
+                            >
+                                <input
+                                    type="checkbox"
+                                    v-model="visibilitySettings.alcohol"
+                                    class="checkbox checkbox-error rounded-lg"
+                                />
+                                <span class="text-sm font-medium text-base-content"
+                                    >Alcohol Logs</span
                                 >
                             </label>
                         </div>

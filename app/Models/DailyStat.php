@@ -20,6 +20,7 @@ class DailyStat extends Model
         'mood',
         'workout',
         'cardio',
+        'alcohol',
         'notes',
     ];
 
@@ -32,6 +33,7 @@ class DailyStat extends Model
         'mood' => 'integer', // Added to guarantee integer format
         'workout' => 'boolean',
         'cardio' => 'boolean',
+        'alcohol' => 'boolean',
     ];
 
     // Define the inverse relationship

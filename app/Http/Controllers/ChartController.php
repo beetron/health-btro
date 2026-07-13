@@ -26,10 +26,10 @@ class ChartController extends Controller
             ->orderBy('value', 'desc')
             ->get();
 
-        // Establish default bounds matching the current calendar year
-        $currentYear = Carbon::now()->year;
-        $defaultStart = "{$currentYear}-01";
-        $defaultEnd = "{$currentYear}-12";
+        // Establish default bounds matching the current calendar month
+        $currentMonth = Carbon::now()->format('Y-m');
+        $defaultStart = $currentMonth;
+        $defaultEnd = $currentMonth;
 
         $startMonth = $request->query('start_month', $defaultStart);
         $endMonth = $request->query('end_month', $defaultEnd);
@@ -46,7 +46,7 @@ class ChartController extends Controller
 
         // Pull datasets sorted chronologically for proper chart plotting
         $dailyStats = $user->dailyStats()
-            ->select(['id', 'log_date', 'body_weight', 'body_fat', 'sleep_duration', 'mood', 'workout', 'cardio'])
+            ->select(['id', 'log_date', 'body_weight', 'body_fat', 'sleep_duration', 'mood', 'workout', 'cardio', 'alcohol'])
             ->whereBetween('log_date', [$startDate->toDateString(), $endDate->toDateString()])
             ->orderBy('log_date', 'asc')
             ->get();
