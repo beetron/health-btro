@@ -46,7 +46,7 @@ class ChartController extends Controller
 
         // Pull datasets sorted chronologically for proper chart plotting
         $dailyStats = $user->dailyStats()
-            ->select(['id', 'log_date', 'body_weight', 'body_fat', 'sleep_duration', 'mood', 'workout', 'cardio', 'alcohol'])
+            ->select(['id', 'log_date', 'body_weight', 'body_fat', 'sleep_duration', 'mood', 'workout', 'cardio', 'alcohol', 'notes'])
             ->whereBetween('log_date', [$startDate->toDateString(), $endDate->toDateString()])
             ->orderBy('log_date', 'asc')
             ->get();

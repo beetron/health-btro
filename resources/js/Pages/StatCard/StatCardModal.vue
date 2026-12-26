@@ -30,6 +30,11 @@ const form = useForm({
 const sleepHours = ref(0);
 const sleepMinutes = ref(0);
 
+// Text shown in the weight and body fat inputs, kept apart from the numeric form
+// values so that partial entries such as "11." or "10.0" are not rewritten
+const weightText = ref("");
+const bodyFatText = ref("");
+
 // Get a clean YYYY-MM-DD format for local time zone assignment
 function getTodayDateString(): string {
     const today = new Date();
@@ -59,6 +64,9 @@ watch(
                 form.alcohol = props.stat.alcohol;
                 form.notes = props.stat.notes || "";
 
+                weightText.value = toMetricText(props.stat.body_weight);
+                bodyFatText.value = toMetricText(props.stat.body_fat);
+
                 // Calculate display metrics from database tracking integer
                 sleepHours.value = Math.floor(props.stat.sleep_duration / 60);
                 sleepMinutes.value = props.stat.sleep_duration % 60;
@@ -66,6 +74,8 @@ watch(
                 // Initialize clean default values for new recording workflows
                 form.reset();
                 form.log_date = getTodayDateString();
+                weightText.value = "";
+                bodyFatText.value = "";
                 sleepHours.value = 7;
                 sleepMinutes.value = 0;
             }
@@ -88,42 +98,59 @@ function submitForm(): void {
     }
 }
 
-function handleWeightInput(event: Event): void {
+// One decimal is always shown so that 100 reads as 100.0 and not as the digits of 10.0
+function toMetricText(value: number): string {
+    return value ? value.toFixed(1) : "";
+}
+
+// Insert the decimal point while typing: 11 stays 11, 111 becomes 11.1
+function formatMetricInput(raw: string, allowHundreds: boolean): string {
+    const cleaned = raw.replace(/,/g, ".").replace(/[^0-9.]/g, "");
+    const digits = cleaned.replace(/\./g, "");
+    const pointIndex = cleaned.indexOf(".");
+
+    // Respect a point typed before the second digit, for values such as 9.5
+    if (pointIndex === 0 || pointIndex === 1) {
+        const whole = digits.slice(0, pointIndex) || "0";
+        return `${whole}.${digits.slice(pointIndex, pointIndex + 1)}`;
+    }
+
+    if (digits.length <= 2) {
+        return pointIndex === -1 ? digits : `${digits}.`;
+    }
+
+    // A fourth digit moves the point for values from 100.0 to 299.9, otherwise it is dropped
+    const wholeLength =
+        allowHundreds && digits.length > 3 && /^[12]/.test(digits) ? 3 : 2;
+    return `${digits.slice(0, wholeLength)}.${digits[wholeLength]}`;
+}
+
+// Write the formatted text back to the input and return it with its numeric value
+function applyMetricInput(event: Event, allowHundreds: boolean) {
     const target = event.target as HTMLInputElement;
-    // Strip out all characters except digits and solitary decimal points
-    let validatedValue = target.value.replace(/[^0-9.]/g, "");
+    const caret = target.selectionStart ?? target.value.length;
+    const isCaretAtEnd = caret === target.value.length;
+    const text = formatMetricInput(target.value, allowHundreds);
 
-    // Prevent entry of multiple decimal points
-    const numericSegments = validatedValue.split(".");
-    if (numericSegments.length > 2) {
-        validatedValue =
-            numericSegments[0] + "." + numericSegments.slice(1).join("");
+    if (target.value !== text) {
+        target.value = text;
+        // Keep the caret in place when a digit in the middle is edited
+        if (!isCaretAtEnd) target.setSelectionRange(caret, caret);
     }
 
-    // Enforce a maximum of 3 digits for the whole number section
-    if (numericSegments[0].length > 3) {
-        numericSegments[0] = numericSegments[0].slice(0, 3);
-    }
+    return { text, value: parseFloat(text) || 0 };
+}
 
-    // Enforce a maximum of 1 digit for the fractional section
-    if (numericSegments[1] !== undefined && numericSegments[1].length > 1) {
-        numericSegments[1] = numericSegments[1].slice(0, 1);
-    }
+function handleWeightInput(event: Event): void {
+    const { text, value } = applyMetricInput(event, true);
+    weightText.value = text;
+    form.body_weight = value;
+}
 
-    // Reassemble the sanitized string layout
-    validatedValue =
-        numericSegments[1] !== undefined
-            ? `${numericSegments[0]}.${numericSegments[1]}`
-            : numericSegments[0];
-
-    // Constrain absolute upper ceiling limits to 999.9
-    if (parseFloat(validatedValue) > 999.9) {
-        validatedValue = "999.9";
-    }
-
-    // Synchronize both native input element view state and Inertia form tracking properties
-    target.value = validatedValue;
-    form.body_weight = validatedValue === "" ? 0 : parseFloat(validatedValue);
+function handleBodyFatInput(event: Event): void {
+    const { text, value } = applyMetricInput(event, false);
+    bodyFatText.value = text;
+    form.body_fat = value;
 }
 </script>
 
@@ -237,7 +264,7 @@ function handleWeightInput(event: Event): void {
                         <input
                             type="text"
                             inputmode="decimal"
-                            :value="form.body_weight || ''"
+                            :value="weightText"
                             @input="handleWeightInput"
                             class="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-2.5 text-sm font-semibold text-base-content focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors duration-200"
                             placeholder="0.0"
@@ -258,11 +285,12 @@ function handleWeightInput(event: Event): void {
                             <span>Body Fat (%)</span>
                         </label>
                         <input
-                            type="number"
-                            step="0.1"
-                            v-model.number="form.body_fat"
+                            type="text"
+                            inputmode="decimal"
+                            :value="bodyFatText"
+                            @input="handleBodyFatInput"
                             class="w-full rounded-xl border border-base-300 bg-base-100 px-4 py-2.5 text-sm font-semibold text-base-content focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors duration-200"
-                            required
+                            placeholder="0.0"
                         />
                         <p
                             v-if="form.errors.body_fat"
